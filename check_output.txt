@@ -1,0 +1,9 @@
+rational complex probe/readout cases 2816
+85-digit extremizers 800
+one-bright and Hadamard cases 46
+rational full N-trial laws 72
+85-digit fixed readout tests 33
+strict endpoint tests 43
+false trial records rejected 5
+exact sign-pattern tests 6
+two-path endpoint / infeasibility tests 6
