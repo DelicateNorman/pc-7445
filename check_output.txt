@@ -7,3 +7,6 @@ strict endpoint tests 43
 false trial records rejected 5
 exact sign-pattern tests 6
 two-path endpoint / infeasibility tests 6
+exact two-path record laws, N=1,2,3,6 1500
+single-path, both outputs lit 360
+one dark output 300

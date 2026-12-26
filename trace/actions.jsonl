@@ -8,3 +8,8 @@
 {"timestamp": "2026-12-26T12:30:11.544Z", "action": "Added a four-path nonattainment example with strict brightness."}
 {"timestamp": "2026-12-26T12:30:30.473Z", "action": "Adjusted the test after an initial plateau and checked the exact gap."}
 {"timestamp": "2026-12-26T12:31:35.900Z", "action": "Prepared the submission summary."}
+{"timestamp": "2026-12-26T21:03:51Z", "action": "Read revision request and checked the scope of the joint optimization."}
+{"timestamp": "2026-12-26T21:04:15Z", "action": "Checked the current form and optical laws. Derived the product bound from the one-trial overlap."}
+{"timestamp": "2026-12-26T21:05:08Z", "action": "Separated finite-N joint optimality from the balanced-probe comparison and narrowed the claim."}
+{"timestamp": "2026-12-26T21:05:32Z", "action": "Checked exact likelihood sums and replayed previous checks."}
+{"timestamp": "2026-12-26T21:05:37Z", "action": "Checked full product total variation for 720 optical designs and six trial counts."}

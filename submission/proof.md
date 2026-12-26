@@ -1,16 +1,16 @@
 ---
 title: "Absorber localization with prescribed Kirkwood–Dirac negativity"
 author: "Xinglang Zhang and Zhiqing Cui"
-date: "Physics Commons PC-7445"
+date: "Physics Commons PC-7445: Partial result"
 ---
 
 # Results and conventions
 
-We give a finite algebraic answer to (a) for every fixed path number, with a construction of the attaining designs. Its cost can be very high. Section 2 gives a closed formula for the entire two-path problem. Section 3 gives some closed cases for arbitrary path number. Section 4 gives the general root prescription, including a test for attainment when a specified port must be strictly bright.
+**Partial result.** In (a) we solve the two-path case and give higher-dimensional results for zero negativity with no dark ports at $t\ge1/9$, one bright port with feasible data, saturation of the KD ceiling, and a specific unattained supremum in four paths. Section 4 gives a formal real algebraic reduction. We do not claim an explicit tight solution with optimizers for unrestricted data in general dimension.
 
-**Part (b) has a negative answer.** At every fixed $0<t<1$, take the same balanced two-path probe and no empty-device dark ports. An explicit readout with negative real Kirkwood–Dirac (KD) entries has strictly better asymptotic error exponent than *every* readout without such entries on that probe. The exponents on these two sides have a limiting ratio of two for weak absorption when the apparatus can be set using the known transmittance. We also give a single fixed readout with a strict advantage for all sufficiently weak absorbers, with no vanishing outcome probability there. Its advantage is of higher order.
+**Part (b): two different comparisons.** When both probe and readout can be chosen, the optimal two-path error is $t^N/2$ for every positive $N$. No KD negativity or dark ports are needed. When the probe is held fixed, dark data alone need not determine the exponent. At every fixed $0<t<1$, take the same balanced two-path probe and no empty-device dark ports. An explicit readout with negative real Kirkwood–Dirac (KD) entries has strictly better asymptotic error exponent than *every* readout without such entries on that probe. The exponents on these two sides have a limiting ratio of two for weak absorption when the apparatus can be set using the known transmittance. We also give a single fixed readout with a strict advantage for all sufficiently weak absorbers, with no vanishing outcome probability there. Its advantage is of higher order.
 
-Write $s=\sqrt t$, $h=1-s$, $L=1-t$ and $q=N_{\rm tot}$. Let $U_{ma}=\langle m|a\rangle$, $z_{ma}=U_{ma}\psi_a$, $p_a=|\psi_a|^2$, and $B_{ma}=|z_{ma}|^2$. Rephase each output so $c_m=\sum_a z_{ma}\ge0$ is real. Then $k_{ma}=\operatorname{Re} K(a,m)=c_m\operatorname{Re}z_{ma}$. We use dark data consisting of the dark set $D=\{m:c_m=0\}$ and $B_{ma}$ on it. The actual dark click probabilities are $h^2 B_{ma}$. Section 4 also handles summed weights.
+Write $s=\sqrt t$, $h=1-s$, $L=1-t$ and $q=N_{\rm tot}$. Let $U_{ma}=\langle m|a\rangle$, $z_{ma}=U_{ma}\psi_a$, $p_a=|\psi_a|^2$, and $B_{ma}=|z_{ma}|^2$. Rephase each output so $c_m=\sum_a z_{ma}\ge0$ is real. Then $k_{ma}=\operatorname{Re} K(a,m)=c_m\operatorname{Re}z_{ma}$. We use dark data consisting of the dark set $D=\{m:c_m=0\}$ and $B_{ma}$ on it. The actual dark click probabilities are $h^2 B_{ma}$. Summed weights can also be encoded in Section 4.
 
 Under location $a$ the photon leaves amplitude $c_m-hz_{ma}$ in output $m$. Absorption has probability $Lp_a$. Thus, including all records, the optimal one-trial success probability $P$ for a design obeys
 $$
@@ -97,9 +97,9 @@ $$
 $$
 For example $\sqrt d U$ can be a tensor power of the order-four all-ones matrix minus twice the identity (take the difference before tensoring). The trivial $d=1$ design always succeeds.
 
-# Exact root prescription at arbitrary fixed $d$
+# Algebraic reduction and a sharp four-path example
 
-The following answer for general parameters is algorithmic. It uses polynomial arithmetic, comparisons and ordered real roots of univariate polynomials. There is no optimization over a continuous design space left in the output. Algebraic inputs need only real algebraic arithmetic. Arbitrary exact real parameters are understood with exact comparisons, or one can retain the sign branches symbolically. The size of this recipe precludes any general efficiency claim.
+The following is a generic elimination procedure, not an evaluated optimum for general parameters. Only a one-variable elimination step has been implemented. It uses polynomial arithmetic, comparisons and ordered real roots of univariate polynomials. There is no optimization over a continuous design space left in the output. Algebraic inputs need only real algebraic arithmetic. Arbitrary exact real parameters are understood with exact comparisons, or one can retain the sign branches symbolically. The size of this recipe precludes any general efficiency claim.
 
 **Build the polynomials.** Use two real arrays $X,Y$ of shape $d\times d$ and set $Z=X+iY$, $B=X^2+Y^2$ entrywise, $p_a=\sum_m B_{ma}$ and $c_m=\sum_a X_{ma}$. Use the following tests, all polynomial of degree at most two in the arrays.
 
@@ -127,7 +127,7 @@ $$
 $$
 where $n_\sigma$ counts distinct real roots with that pattern and $0^0=1$. Indeed the trace equals the sum over complex roots with multiplicity by triangularizing $M$. Thus the form on a real test polynomial $v$ of degree below $n$ sums $v(z)^2\prod f_\nu(z)^{e_\nu}$ at distinct roots $z$ with positive multiplicity factors. These evaluations are independent up to conjugation by polynomial interpolation. Each nonzero real term contributes its sign, and each nonzero conjugate pair gives one positive and one negative direction. Repetitions add only positive weights and a possible kernel. This proves the formula. The transform giving all signatures is a tensor power of the invertible three-node Vandermonde matrix, so invert it to keep exactly patterns with $n_\sigma>0$.
 
-Compute signatures by symmetric elimination. Pivot on any nonzero diagonal, count its sign, and take the Schur complement. If all diagonals vanish but an off-diagonal is nonzero, first replace one basis vector by the sum of the two involved. Stop on a zero matrix. All divisions are by quantities tested nonzero. A rational expression $u/v$ has the sign of $uv$ on such a branch. This constructs a finite Boolean combination of polynomial sign tests in one fewer variable. Repeat to reach the promised root list. This is an application of real algebraic elimination, with the reduction and root-selection rule supplied explicitly. In particular it gives an exact general function of the prescribed data, though it does not give an elementary closed form in general.
+Compute signatures by symmetric elimination. Pivot on any nonzero diagonal, count its sign, and take the Schur complement. If all diagonals vanish but an off-diagonal is nonzero, first replace one basis vector by the sum of the two involved. Stop on a zero matrix. All divisions are by quantities tested nonzero. A rational expression $u/v$ has the sign of $uv$ on such a branch. This constructs a finite Boolean combination of polynomial sign tests in one fewer variable. Repeat to reach the promised root list. This is an application of real algebraic elimination, with the reduction and root-selection rule supplied explicitly. The reduction is included to specify feasibility and strict endpoints, not as a claimed solution of the general optimization problem.
 
 **An endpoint genuinely excluded by strict brightness.** Let $d=4$, $t=0$, $q=0$, with exactly two dark rows and their $B$ values
 $$
@@ -164,7 +164,38 @@ $$
 $$
 They are orthonormal and satisfy $k_a=p_a w$ in each row. As $\theta\downarrow0$ the first row realizes the limiting bright contribution and the second tends to a third dark row contributing $1/8$. This proves sharpness and explains the endpoint test.
 
-# Repetition at the same probe and dose
+# Repetition at fixed prior-averaged dose
+
+**Optimizing the probe as well.** For $d=2$, any positive integer $N$ and $0\le t<1$,
+$$
+ \min_{\psi,U} P_{\rm err}(N) = \tfrac12 t^N .
+ \tag{5a}
+$$
+One gets the very same minimum if one requires both ports bright and $q=0$. The single-path choice and the exponent obstruction were pointed out in the [revision request](https://github.com/OpenRSI-Foundation/physics-commons/issues/9016#issuecomment-8103124496). Here is a direct finite-sample proof.
+
+Let $A_i,B_i$ be the two single-trial record laws, including absorption, and put $M=\sum_i\min(A_i,B_i)=2(1-P)$. By (4),
+$$
+ M=1-L(p+\max(p,u)-1)\ge t+L(1-p).
+$$
+The overlap of the product laws satisfies
+$$
+ 2P_{\rm err}(N)
+ =\sum_{i_1,\ldots,i_N}\min\left(\prod_j A_{i_j},\prod_j B_{i_j}\right)
+ \ \ge\ \sum_{i_1,\ldots,i_N}\prod_j\min(A_{i_j},B_{i_j})
+ =M^N.
+$$
+This uses independence conditional on location, with the location held fixed. For $p=1$, send the photon through the first path and choose a readout whose first column has squared magnitudes $v,1-v$ with $0<v<1$. The record laws are $(L,tv,t(1-v))$ and $(0,v,1-v)$. Any absorption identifies location 1. In its absence choose location 2. The error is $t^N/2$, the mean dose is $NL/2$, and the only nonzero empty KD entries are $v$ and $1-v$. Conversely $p<1$ makes the displayed bound strictly greater than $t^N$ for twice the error. No split probe attains (5a).
+
+Thus for $0<t<1$ the optimized exponent is $-\log t$; every fixed split probe has exponent at most $-\log(t+L(1-p))<-\log t$. At $t=0$ a single shot can be perfect. Negativity gives **no** advantage in either optimized two-path comparison. This does not say that every design with the same dark data has the same exponent. In fact (6) below shows the contrary.
+
+With a prescribed dark port, Section 2 fixes $p$ up to interchange and forces $q=0$. The two laws in order absorption, bright, dark are
+$$
+ (Lp,(1-hp)^2,h^2 w),\qquad
+ (L(1-p),(1-h(1-p))^2,h^2 w).
+$$
+They also fix the exponent: use the lemma below for $0<w<1/4$, zero for identical laws at $w=1/4$, and the single-path formula at $w=0$ (allow a zero splitting weight). No comparison here settles the optimized general-$d$ question.
+
+**Holding the probe fixed instead.**
 
 Take $d=2$ and $\psi=(1,1)^T/\sqrt2$. Both hypotheses absorb with probability $a=L/2$, with common survival probability $b=(1+t)/2$. The surviving normalized states are $(s,1)^T/\sqrt{1+t}$ and $(1,s)^T/\sqrt{1+t}$, of overlap $f=2s/(1+t)$. Let $E=\lim_{N\to\infty}-N^{-1}\log P_{\rm err}(N)$ for the optimal classical decision on all $N$ outcomes. We show
 $$
@@ -192,7 +223,7 @@ $$
  U_s=\frac1{\sqrt{1+s^2}}
  \begin{pmatrix}1&-s\\ s&1\end{pmatrix}.
 $$
-Its first output is impossible under location 1, so that a click there certifies location 2. Every other record favors location 1 or ties. The exact error is $(a+bf^2)^N/2$, proving optimality in exponent. Empty-device amplitudes are $(1-s,1+s)^T/\sqrt{2(1+s^2)}$, both positive. The sole negative KD entry has magnitude $s(1-s)/(2(1+s^2))$. For $0<t<1$ the inequality $0<f^2<f$ gives a strict gain. At $t=0$ the two exponents coincide, as they must for orthogonal survivors. As $t\uparrow1$, $1-a-s=h^2/2$ and $1-a-bf^2=L^2/[2(1+t)]$, giving the limiting exponent ratio two. Both designs use dose $NL/2$.
+Its first output is impossible under location 1, so that a click there certifies location 2. Every other record favors location 1 or ties. The exact error is $(a+bf^2)^N/2$, proving optimality in exponent. Empty-device amplitudes are $(1-s,1+s)^T/\sqrt{2(1+s^2)}$, both positive. The sole negative KD entry has magnitude $s(1-s)/(2(1+s^2))$. For $0<t<1$ the inequality $0<f^2<f$ gives a strict gain on the balanced probe only. At $t=0$ the two exponents coincide, as they must for orthogonal survivors. As $t\uparrow1$, $1-a-s=h^2/2$ and $1-a-bf^2=L^2/[2(1+t)]$, giving the limiting exponent ratio two. Both designs use dose $NL/2$.
 
 **One fixed readout throughout a weak-absorption interval.** Fix $0<r<1$ and use $U_r$ for *all* $r<s<1$. Both empty ports are bright and all record probabilities are positive. The two normalized survivor amplitude vectors are $(A,C)$ and $(B,D')$, proportional with a common positive normalization to
 $$
